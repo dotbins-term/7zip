@@ -2,7 +2,7 @@
 
 pkgname=7zip
 pkgver=24.09
-pkgrel=1
+pkgrel=2
 pkgdesc="File archiver for extremely high compression"
 arch=('x86_64')
 url="https://www.7-zip.org"
@@ -37,7 +37,7 @@ package() {
 
   mkdir -p "$pkgdir/usr/bin"
   for _prog in 7za 7zr 7z; do
-    echo -e "#!/bin/sh\nexec /usr/lib/7zip/$_prog \$@" >"$pkgdir/usr/bin/$_prog"
+    echo -e "#!/bin/sh\nexec /usr/lib/7zip/$_prog \"\$@\"" >"$pkgdir/usr/bin/$_prog"
     chmod +x "$pkgdir/usr/bin/$_prog"
   done
 
