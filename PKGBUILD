@@ -26,7 +26,7 @@ build() {
       _platform_flags=(PLATFORM=x86 IS_X86=1 MY_ASM=uasm USE_ASM=1)
       ;;
     aarch64)
-      _platform_flags=(PLATFORM=arm64 IS_ARM64=1 MY_ASM=uasm USE_ASM=1)
+      _platform_flags=(PLATFORM=arm64 IS_ARM64=1 USE_ASM=1)
       ;;
   esac
 
