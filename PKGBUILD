@@ -3,17 +3,18 @@
 pkgname=7zip
 pkgver=25.01
 pkgrel=1
-pkgdesc="File archiver for extremely high compression"
-arch=('x86_64')
-url="https://www.7-zip.org"
-license=('LGPL-2.1-or-later' 'BSD-3-Clause' 'LicenseRef-UnRAR')
-depends=('glibc' 'gcc-libs' 'sh')
-makedepends=('uasm')
-provides=('p7zip')
-conflicts=('p7zip')
-replaces=('p7zip')
+pkgdesc='File archiver for extremely high compression'
+arch=(x86_64 aarch64)
+url='https://www.7-zip.org'
+license=(LGPL-2.1-or-later BSD-3-Clause LicenseRef-UnRAR)
+depends=(glibc gcc-libs sh)
+makedepends_x86_64=(uasm)
+provides=(p7zip)
+conflicts=(p7zip)
+replaces=(p7zip)
 source=(https://7-zip.org/a/7z${pkgver//./}-src.tar.xz)
-sha256sums=('ed087f83ee789c1ea5f39c464c55a5c9d4008deb0efe900814f2df262b82c36e')
+sha512sums=('5ee146ce993c6d12ad19333dc3545e6c3429212260c22d456390e49ca150e6fcbfc6eae45b5ec61138ae1598d7b4a79d6f2e3ff02929af38039c0ca59823e729')
+b2sums=('4625869325d2f73553a79c5da59b0c5924a6e744a23d62d108edeeb15c164c812b38c25d386dab73917be1be0daf2701c60adf6fcdffe853ea946525915bbcf7')
 
 build() {
   local _platform_flags=()
