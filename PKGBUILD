@@ -1,20 +1,25 @@
 # Maintainer: Evangelos Foutras <foutrelis@archlinux.org>
 
 pkgname=7zip
-pkgver=25.01
+pkgver=26.00
 pkgrel=1
 pkgdesc='File archiver for extremely high compression'
 arch=(x86_64 aarch64)
 url='https://www.7-zip.org'
-license=('(LGPL-2.1-or-later AND LicenseRef-UnRAR) AND BSD-3-Clause AND BSD-2-Clause AND LGPL-2.1-or-later')
-depends=(glibc gcc-libs sh)
+license=('LGPL-2.1-or-later AND LicenseRef-UnRAR AND BSD-3-Clause AND BSD-2-Clause')
+depends=(
+  sh
+  libgcc
+  libstdc++
+  glibc
+)
 makedepends_x86_64=(uasm)
 provides=(p7zip)
 conflicts=(p7zip)
 replaces=(p7zip)
 source=(https://7-zip.org/a/7z${pkgver//./}-src.tar.xz)
-sha512sums=('5ee146ce993c6d12ad19333dc3545e6c3429212260c22d456390e49ca150e6fcbfc6eae45b5ec61138ae1598d7b4a79d6f2e3ff02929af38039c0ca59823e729')
-b2sums=('4625869325d2f73553a79c5da59b0c5924a6e744a23d62d108edeeb15c164c812b38c25d386dab73917be1be0daf2701c60adf6fcdffe853ea946525915bbcf7')
+sha512sums=('2374b3d90388838391ef35a95a81e97639478598011d46adee9ddb84ed8c287fad47f6d2d794c22b0fc5c1f7dec4bfaaa25b6e747c5e78100eb63818fe85b897')
+b2sums=('4ac1ecf98aa3bdcc968a75e250b467b0c38eb27dd6752fdc7c025d6d1b73cca648a12ba8a26691443cf929c22ef560c211959693f82acdff5d27cf0f8d159645')
 
 build() {
   local _platform_flags=()
