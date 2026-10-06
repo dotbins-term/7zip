@@ -28,9 +28,6 @@ build() {
     x86_64)
       _platform_flags=(PLATFORM=x64 IS_X64=1 MY_ASM=uasm USE_ASM=1)
       ;;
-    i686)
-      _platform_flags=(PLATFORM=x86 IS_X86=1 MY_ASM=uasm USE_ASM=1)
-      ;;
     aarch64)
       _platform_flags=(PLATFORM=arm64 IS_ARM64=1 USE_ASM=1)
       ;;
